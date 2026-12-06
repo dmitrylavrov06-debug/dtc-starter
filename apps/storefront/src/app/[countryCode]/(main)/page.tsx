@@ -18,15 +18,15 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: "Fashion UA — інтернет-магазин жіночого одягу",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "Жіночий одяг, взуття та аксесуари. Знайдіть свій стиль у каталозі Fashion UA.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
         ...Object.fromEntries(
           listCountryCodes(regions).map((code) => [
-            `en-${code.toUpperCase()}`,
+            `uk-${code.toUpperCase()}`,
             `${origin}/${code}`,
           ])
         ),
@@ -49,7 +49,7 @@ export default async function Home(props: {
     fields: "id, handle, title",
   })
 
-  if (!collections || !region) {
+  if (!region) {
     return null
   }
 
@@ -89,9 +89,9 @@ export default async function Home(props: {
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
       <Hero />
-      <div className="py-12">
+      <div className="py-12" hidden={!collections?.length}>
         <ul className="flex flex-col gap-x-6">
-          <FeaturedProducts collections={collections} region={region} />
+          <FeaturedProducts collections={collections ?? []} region={region} />
         </ul>
       </div>
     </>
