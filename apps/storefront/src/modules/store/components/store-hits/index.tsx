@@ -54,7 +54,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         className="py-16 text-center text-ui-fg-error"
         data-testid="products-error"
       >
-        Couldn&apos;t load products
+        Не вдалося завантажити товари
         {error?.message ? `: ${error.message}` : "."}
       </Text>
     )
@@ -69,11 +69,11 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
           className="py-16 text-center text-ui-fg-subtle"
           data-testid="no-products"
         >
-          No products matched these filters.
+          За вибраними фільтрами товарів не знайдено.
         </Text>
       ) : (
         <ul
-          className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
+          className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-3 small:gap-x-6 gap-y-8"
           data-testid="products-list"
         >
           {items.map((hit) =>
@@ -81,13 +81,13 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
               <li key={hit.objectID}>
                 <LocalizedClientLink
                   href={`/products/${hit.handle}`}
-                  className="group"
+                  className="group fashion-product-card"
                 >
                   <div data-testid="product-wrapper">
-                    <Thumbnail thumbnail={hit.thumbnail} size="full" />
-                    <div className="flex txt-compact-medium mt-4 justify-between">
+                    <Thumbnail thumbnail={hit.thumbnail} size="full" alt={hit.title ?? ""} />
+                    <div className="flex flex-wrap gap-2 txt-compact-medium mt-3 justify-between">
                       <Text
-                        className="text-ui-fg-subtle"
+                        className="text-[#332a25] font-medium"
                         data-testid="product-title"
                       >
                         {hit.title}

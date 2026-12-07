@@ -110,3 +110,47 @@
     @apply text-[32px] leading-[44px] font-semibold;
   }
 }
+
+/* Fashion UA editorial storefront */
+.fashion-home { color: #302822; background: #fffdf9; }
+.fashion-hero { display: grid; grid-template-columns: 1.05fr 1fr; max-width: 1440px; margin: 0 auto; min-height: 540px; }
+.fashion-hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 7vw, 105px); background: #f7f2eb; }
+.fashion-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #68564a; }
+.fashion-hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 6vw, 98px); line-height: 1.02; letter-spacing: -.055em; font-weight: 400; margin: 24px 0; }
+.fashion-intro { max-width: 34ch; font-size: 16px; line-height: 1.8; color: #5e5148; }
+.fashion-cta { display: inline-flex; gap: 36px; align-items: center; justify-content: space-between; padding: 16px 24px; min-height: 52px; margin-top: 32px; background: #302822; color: #fffdf9; font-size: 14px; transition: background .2s; }
+.fashion-cta:hover { background: #604b3e; }
+.fashion-editorial { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 360px; background: radial-gradient(ellipse at 35% 20%, #e1c8ac 0, #b99578 45%, #7e5e4c 100%); color: #fff9ef; }
+.fashion-editorial::before { content: ""; position: absolute; inset: 11% 16%; border: 1px solid #fff9ef80; border-radius: 50% 50% 0 0; z-index: -1; }
+.fashion-editorial-top, .fashion-editorial-bottom { position: absolute; font-size: 11px; letter-spacing: .18em; left: 24px; right: 24px; text-align: center; }
+.fashion-editorial-top { top: 24px; } .fashion-editorial-bottom { bottom: 24px; }
+.fashion-monogram { font-family: Georgia, serif; font-size: clamp(110px, 20vw, 270px); letter-spacing: -.24em; line-height: 1; margin-right: .24em; }
+.fashion-monogram span { font-style: italic; }
+.fashion-category-section { max-width: 1440px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 72px) 70px; }
+.fashion-section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 28px; flex-wrap: wrap; }
+.fashion-section-heading h2, .fashion-catalog-heading, .fashion-product-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: #302822; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.15; letter-spacing: -.035em; }
+.fashion-section-heading h2 { margin-top: 10px; }
+.fashion-text-link { display: inline-flex; gap: 10px; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
+.fashion-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fashion-category { display: flex; min-height: 140px; flex-direction: column; justify-content: space-between; padding: 22px; position: relative; background: #f2ebe2; transition: background .2s; }
+.fashion-category-grid li:nth-child(3n+2) .fashion-category { background: #e9ded2; }
+.fashion-category-grid li:nth-child(3n) .fashion-category { background: #f1e9e7; }
+.fashion-category:hover { box-shadow: inset 0 0 0 1px #7e5e4c; }
+.fashion-category-number { font-size: 11px; color: #68564a; }
+.fashion-category-title { font-family: Georgia, serif; font-size: clamp(18px, 2vw, 29px); line-height: 1.2; padding-right: 18px; }
+.fashion-category-arrow { position: absolute; right: 16px; top: 16px; }
+.fashion-wordmark { font-family: Georgia, serif; letter-spacing: .14em; font-size: clamp(16px, 2vw, 25px); color: #302822; white-space: nowrap; }
+.fashion-header { border-color: #e9e0d7; }
+.fashion-footer { background: #f7f2eb; color: #302822; }
+.fashion-product-card { display: block; }
+.fashion-product-title { font-size: clamp(27px, 3vw, 40px); }
+.fashion-home a:focus-visible, .fashion-header a:focus-visible, .fashion-header button:focus-visible, .fashion-product-card:focus-visible { outline: 2px solid #7e5e4c; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .fashion-hero { grid-template-columns: 1fr; min-height: auto; }
+  .fashion-hero-copy { padding: 48px 24px; }
+  .fashion-editorial { min-height: 290px; }
+  .fashion-category-section { padding-top: 40px; padding-bottom: 44px; }
+  .fashion-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fashion-category { padding: 16px; min-height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .fashion-home *, .fashion-product-card * { transition: none !important; } }
